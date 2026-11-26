@@ -1037,12 +1037,13 @@
     "audio": "audio/fr/magpie-fr-pain.ogg",
     "source_url": "https://huggingface.co/spaces/nvidia/magpie_tts_multilingual_demo",
     "license": "Model license",
-    "available": true,
+    "available": false,
     "listening_validated": false,
     "author": "NVIDIA MagpieTTS Multilingual (Aria, synthetic)",
     "license_url": "https://huggingface.co/nvidia/magpie_tts_multilingual_357m",
     "synthetic": true,
-    "changes": "Converted to Ogg Vorbis"
+    "changes": "Converted to Ogg Vorbis",
+    "replaced_by": "review-fr-pain-v2"
   },
   "magpie-fr-jeu": {
     "audio": "audio/fr/magpie-fr-jeu.ogg",
@@ -1210,5 +1211,16 @@
     "changes": "None",
     "listening_validated": false,
     "synthetic": false
+  },
+  "review-fr-pain-v2": {
+    "audio": "audio/fr/review-fr-pain-v2.ogg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fr-Pain-fr-Paris.ogg",
+    "author": "Not specified in source metadata",
+    "license": "CC BY-SA 2.0 fr",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+    "changes": "None",
+    "synthetic": false,
+    "listening_validated": false,
+    "transcription_review": "Replacement awaiting listening review"
   }
 }

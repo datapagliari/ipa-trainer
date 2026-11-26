@@ -226,3 +226,11 @@ Add Spanish as a future example language. Choose the target varieties and
 document regional pronunciation before selecting recordings. Reuse shared IPA
 targets and add missing objectives as needed. Spanish is planned; examples
 and the game language selector currently cover English, French and German.
+
+## Odd one out implementation
+
+Odd one out is implemented locally with three distinct recorded words in one
+language, two matching highlighted sounds and one different target. It shares
+autoplay, reports and session streak behavior with the other listening games.
+The next unimplemented game variants are Find the sound in a word and Detect
+the transcription error. Browser playtesting of the new mode is pending.

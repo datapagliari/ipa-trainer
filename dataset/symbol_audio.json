@@ -439,5 +439,71 @@
     "changes": "Converted to Ogg Vorbis",
     "listening_validated": false,
     "supporting_vowels": null
+  },
+  "m": {
+    "audio": "audio/phonemes/bilabial_nasal.ogg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bilabial_nasal.ogg",
+    "author": "",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "None",
+    "listening_validated": false,
+    "supporting_vowels": null,
+    "repeat_preview": false
+  },
+  "n": {
+    "audio": "audio/phonemes/alveolar_nasal.ogg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Alveolar_nasal.ogg",
+    "author": "",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "None",
+    "listening_validated": false,
+    "supporting_vowels": null,
+    "repeat_preview": false
+  },
+  "l": {
+    "audio": "audio/phonemes/alveolar_lateral_approximant.ogg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Alveolar_lateral_approximant.ogg",
+    "author": "",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "None",
+    "listening_validated": false,
+    "supporting_vowels": null,
+    "repeat_preview": false
+  },
+  "ʁ": {
+    "audio": "audio/phonemes/voiced_uvular_fricative.ogg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Voiced_uvular_fricative.ogg",
+    "author": "",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "None",
+    "listening_validated": false,
+    "supporting_vowels": null,
+    "repeat_preview": false
+  },
+  "ɡ": {
+    "audio": "audio/phonemes/voiced_velar_plosive.ogg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Voiced_velar_plosive.ogg",
+    "author": "",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "None",
+    "listening_validated": false,
+    "supporting_vowels": null,
+    "repeat_preview": false
+  },
+  "ʏ": {
+    "audio": "audio/phonemes/near-close_near-front_rounded_vowel.ogg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Near-close_near-front_rounded_vowel.ogg",
+    "author": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "None",
+    "listening_validated": false,
+    "supporting_vowels": null,
+    "repeat_preview": true
   }
 }

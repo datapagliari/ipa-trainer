@@ -158,3 +158,37 @@ for(const target of sorting){
 }
 assert.deepEqual(classificationPool([],recent),[]);
 console.log('OK: sorting uses recorded examples with an eligible contrasting sound and respects recent targets.');
+
+const {intruderPairs,intruderPool}=await import('../web/core.mjs');
+let intruderHistory=[];
+for(let turn=0;turn<200;turn++){
+ const candidates=intruderPool(listening,intruderHistory);
+ assert.ok(candidates.length,'An unrestricted initial pool should keep supplying trios');
+ const odd=withExample(chooseWeighted(candidates,{},()=>.43),()=>.37);
+ assert.ok(!intruderHistory.slice(-10).includes(odd.symbol));
+ const pairs=intruderPairs(odd,listening);
+ assert.ok(pairs.length);
+ for(const [first,second] of pairs){
+  assert.equal(first.symbol,second.symbol);
+  assert.notEqual(first.symbol,odd.symbol);
+  assert.equal(new Set([odd,first,second].map(word=>word.example_word)).size,3);
+  assert.equal(new Set([odd,first,second].map(word=>word.recording_id)).size,3);
+  assert.equal(first.language,odd.language);
+  assert.equal(second.language,odd.language);
+ }
+ intruderHistory.push(odd.symbol);
+}
+assert.deepEqual(intruderPool([],[]),[]);
+assert.deepEqual(intruderPool([listening[0]],[]),[]);
+console.log('OK: 200 intruder rounds with distinct words/recordings, one odd sound and ten-turn exclusion.');
+
+const guides=JSON.parse(readFileSync(new URL('dataset/pronunciation_guides.json',root),'utf8')).guides;
+for(const target of sounds.filter(target=>target.kind==='vowel')){
+ const guide=guides[target.symbol];
+ assert.ok(guide.instruction && guide.contrast && guide.compare.length);
+ for(const symbol of guide.compare)assert.ok(sounds.some(sound=>sound.symbol===symbol));
+ for(const example of examples.filter(example=>example.target_id===target.id)){
+  assert.ok(example.note.includes(guide.instruction));
+ }
+}
+console.log('OK: every vowel has articulation instructions and contrasts with known targets.');

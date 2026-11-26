@@ -1,5 +1,5 @@
 import {attachAudioReport,initAudioReports} from './reports.mjs?v=20';
-import {classificationPool,comparisonPartners,freshTargets,practicePool,withExample,progressKey,loadProgress,shuffle,chooseWeighted,recordAnswer,symbolOptions,nextSessionStreak,unlockedIds} from './core.mjs?v=19';
+import {intruderPairs,intruderPool,classificationPool,comparisonPartners,freshTargets,practicePool,withExample,progressKey,loadProgress,shuffle,chooseWeighted,recordAnswer,symbolOptions,nextSessionStreak,unlockedIds} from './core.mjs?v=21';
 const $=id=>document.getElementById(id);
 const autoplayKey = 'ipa-lab-autoplay';
 let autoplayClips = [];
@@ -30,7 +30,7 @@ function remember(symbol) {
  try { sessionStorage.setItem(historyKey, JSON.stringify(recentSymbols)); } catch {}
 }
 const languages={en:'English',fr:'French',de:'German'};
-let optionNotes={},config={},symbolAudio={},sounds=[],examples=[],manifest={},progress={},question=null,answered=false,playing=null,storageOK=true,sessionStreak=0;
+let pronunciationGuides={},optionNotes={},config={},symbolAudio={},sounds=[],examples=[],manifest={},progress={},question=null,answered=false,playing=null,storageOK=true,sessionStreak=0;
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 function save(){try{localStorage.setItem(progressKey,JSON.stringify(progress));}catch{storageOK=false;}}
 let previewTimer;
@@ -81,9 +81,44 @@ function symbolPreview(symbol) {
  return preview;
 }
 function highlighted(sound){const [start,end]=sound.segment;const word=el('div',undefined,'word');word.append(document.createTextNode(sound.example_word.slice(0,start)),el('mark',sound.example_word.slice(start,end)),document.createTextNode(sound.example_word.slice(end)));return word;}
-function showDetail(sound){$('explore').hidden=false;const box=$('detail');box.replaceChildren();const heading=el('div');heading.append(el('span','/'+sound.symbol+'/','detail-symbol'),el('span',sound.example_word,'detail-word'));box.append(el('p',languages[sound.language],'eyebrow'),heading,el('p',sound.note,'detail-note'),el('p','Full word: /'+sound.word_ipa+'/'));if(sound.definition){const meaning=el('p',undefined,'definition');meaning.append(el('strong','Meaning: '),document.createTextNode(sound.definition));box.append(meaning);}
- if(manifest[sound.recording_id]){box.append(audioButton(sound));}else box.append(el('span','Audio pending','pending'));
- document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('selected',b.dataset.id===sound.id));}
+function appendPronunciationNotes(box, symbol, example, previews=false) {
+ const guide=pronunciationGuides[symbol];
+ if(!guide){
+  box.append(el('p',example.note,'detail-note'));
+  return;
+ }
+ box.append(el('p',guide.instruction,'detail-note'),el('p',guide.contrast,'contrast-note'));
+ if(example.context_note)box.append(el('p',example.context_note,'context-note'));
+ if(previews){
+  const comparisons=el('div',undefined,'compare-sounds');
+  for(const compared of [symbol,...guide.compare]){
+   const group=el('div',undefined,'compare-sound');
+   group.append(el('span','/'+compared+'/'),symbolPreview(compared));
+   comparisons.append(group);
+  }
+  comparisons.setAttribute('aria-label','Compare sound recordings');
+  box.append(comparisons);
+ }
+}
+function showDetail(sound){
+ $('explore').hidden=false;
+ const box=$('detail');
+ box.replaceChildren();
+ const heading=el('div');
+ heading.append(el('span','/'+sound.symbol+'/','detail-symbol'),el('span',sound.example_word,'detail-word'));
+ box.append(el('p',languages[sound.language],'eyebrow'),heading);
+ appendPronunciationNotes(box,sound.symbol,sound,true);
+ box.append(el('p','Full word: /'+sound.word_ipa+'/'));
+ if(sound.definition){
+  const meaning=el('p',undefined,'definition');
+  meaning.append(el('strong','Meaning: '),document.createTextNode(sound.definition));
+  box.append(meaning);
+ }
+ if(manifest[sound.recording_id])box.append(audioButton(sound));
+ else box.append(el('span','Audio pending','pending'));
+ document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('selected',b.dataset.id===sound.id));
+}
+
 function renderProgress(){
  const unlocked=unlockedIds(sounds,progress,config);
  const count=sounds.filter(s=>progress[s.id]?.streak>=3).length;
@@ -113,8 +148,9 @@ function enableOptionNote(button, index) {
  tip.setAttribute('role', 'tooltip');
  tip.hidden = true;
  tip.append(el('strong', '/' + symbol + '/ · ' + example.example_word),
-  el('small', languages[example.language]), el('p', example.note),
-  el('p', 'Full word: /' + example.word_ipa + '/'), el('p', 'Meaning: ' + example.definition));
+  el('small', languages[example.language]));
+ appendPronunciationNotes(tip,symbol,example);
+ tip.append(el('p','Full word: /'+example.word_ipa+'/'),el('p','Meaning: '+example.definition));
  button.after(tip);
  button.disabled = false;
  button.classList.add('review-option');
@@ -236,10 +272,68 @@ function classificationQuestion(pool, box) {
  autoplayClips=[{audio:manifest[question.recording_id].audio}];
  playAutoplay();
 }
+function intruderQuestion(pool, box) {
+ const candidates=intruderPool(pool,recentSymbols);
+ if(!candidates.length){
+  question=null;
+  box.append(el('p','No new trio available with these filters.','empty'));
+  const resume=el('button','Continue with all sounds','audio-button');
+  resume.onclick=()=>{ $('mode').value='visual'; $('language').value='all'; newQuestion(); };
+  box.append(resume);
+  return;
+ }
+ question=withExample(chooseWeighted(candidates,progress,Math.random,config.approved_weight_multiplier));
+ const pairs=intruderPairs(question,pool);
+ const contrasts=pairs.filter(pair=>question.confusers.includes(pair[0].symbol));
+ const pair=shuffle(contrasts.length?contrasts:pairs)[0];
+ const words=shuffle([question,...pair]);
+ remember(question.symbol);
+ box.append(el('h2','Which highlighted sound is different?','question-title'),
+  el('p','Two match. Find the odd one out.','target-label'));
+ const cards=el('div',undefined,'intruder-options');
+ const choices=[];
+ const transcriptions=[];
+ words.forEach((word,index)=>{
+  const card=el('div',undefined,'sound-card intruder-card');
+  const button=el('button','Choose '+(index+1),'option');
+  const transcription=el('p','/'+word.symbol+'/','intruder-transcription');
+  transcription.hidden=true;
+  button.dataset.example=word.exampleId;
+  button.onclick=()=>{
+   if(answered)return;
+   answered=true;
+   const correct=word.symbol===question.symbol;
+   sessionStreak=nextSessionStreak(sessionStreak,correct);
+   for(const [i,choice] of choices.entries()){
+    choice.disabled=true;
+    choice.classList.toggle('correct',words[i].symbol===question.symbol);
+    transcriptions[i].hidden=false;
+   }
+   button.classList.toggle('wrong',!correct);
+   $('feedback').textContent=(correct?'Correct. ':'Listen again. ')+question.example_word+
+    ' has /'+question.symbol+'/. '+pair.map(item=>item.example_word).join(' and ')+
+    ' share /'+pair[0].symbol+'/.';
+   $('next').disabled=false;
+   renderProgress();
+   showDetail(question);
+  };
+  choices.push(button);
+  transcriptions.push(transcription);
+  card.append(highlighted(word),
+   el('p',languages[word.language]+' · '+word.segment[2],'target-label'),
+   audioButton(word,'▶ Play '+(index+1)),button,transcription);
+  cards.append(card);
+ });
+ $('answers').append(cards);
+ autoplayClips=words.map(word=>({audio:manifest[word.recording_id].audio}));
+ playAutoplay();
+}
 function newQuestion(){stopAudio();answered=false;$('feedback').textContent='';$('next').disabled=true;autoplayClips=[];const mode=$('mode').value,lang=$('language').value;const unlocked=unlockedIds(sounds,progress,config);const eligible=practicePool(sounds,examples,unlocked,lang,manifest,mode);const pool=mode==='sound'?eligible.filter(target=>eligible.some(other=>other.id!==target.id && other.examples.some(example=>!example.word_ipa.includes(target.symbol)))):eligible;const box=$('exercise');box.replaceChildren();$('answers').replaceChildren();$('detail').replaceChildren();$('explore').hidden=true;$('hint').textContent=storageOK?'':'Progress is temporary: browser storage is unavailable.';
- $('trivia-nav').classList.toggle('active',mode!=='compare'&&mode!=='classify');
+ $('trivia-nav').classList.toggle('active',!['compare','classify','intruder'].includes(mode));
  $('compare-nav').classList.toggle('active',mode==='compare');
  $('classify-nav').classList.toggle('active',mode==='classify');
+ $('intruder-nav').classList.toggle('active',mode==='intruder');
+ if(mode==='intruder'){intruderQuestion(eligible,box);return;}
  if(mode==='classify'){classificationQuestion(eligible,box);return;}
  if(mode==='compare'){comparisonQuestion(eligible,box);return;}
  if(!pool.length||(mode==='sound'&&eligible.length<2)){question=null;box.append(el('p','Not enough recordings for this language yet. Try All languages or Word → symbol.','empty'));return;}
@@ -275,22 +369,60 @@ function newQuestion(){stopAudio();answered=false;$('feedback').textContent='';$
 }
 function renderCredits(){const box=$('credits');box.append(el('h2','Recordings and attribution'));for(const [id,m] of [...Object.entries(manifest),...Object.entries(symbolAudio)]){const s=examples.find(example=>example.recording_id===id);const row=el('p');row.append(document.createTextNode(`${s?.example_word||id} — ${m.author} — `));for(const [label,url] of [[m.license,m.license_url],['Source',m.source_url]]){if(url&&/^https?:/.test(url)){const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener';row.append(a,document.createTextNode(' · '));}else row.append(document.createTextNode(label+' · '));}row.append(document.createTextNode('Changes: '+m.changes+(m.listening_validated?'. Listening reviewed.':'. Listening review pending.')));box.append(row);}box.append(el('p','Visual practice connects spelling with symbols; it does not test listening recognition. Highlights show approximate spelling correspondences, not audio timestamps.'));
 }
+$('intruder-nav').onclick=()=>{ $('mode').value='intruder'; newQuestion(); };
 $('classify-nav').onclick=()=>{ $('mode').value='classify'; newQuestion(); };
 $('compare-nav').onclick=()=>{ $('mode').value='compare'; newQuestion(); };
 $('trivia-nav').onclick=()=>{ $('mode').value='visual'; newQuestion(); };
 $('mode').onchange=newQuestion;$('language').onchange=newQuestion;$('next').onclick=newQuestion;
 $('reset').onclick=()=>{if(confirm('Clear learned sounds and streaks? You will start again with '+config.initial_active_count+' unlocked sounds.')){progress={};recentSymbols=[];sessionStreak=0;$('language').value='all';$('mode').value='visual';save();renderProgress();newQuestion();}};
 $('credits-toggle').onclick=()=>{$('credits').hidden=!$('credits').hidden;$('credits-toggle').setAttribute('aria-expanded',String(!$('credits').hidden));};
-document.addEventListener('keydown',e=>{if(['SELECT','INPUT','TEXTAREA','BUTTON'].includes(document.activeElement.tagName))return;if(/^[1-4]$/.test(e.key)&&!answered){const b=document.querySelectorAll('.option')[Number(e.key)-1];b?.click();}else if(e.key==='Enter'&&answered)newQuestion();});
+document.addEventListener('keydown',event=>{
+ const focused=document.activeElement;
+ if(event.isComposing || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey ||
+  document.querySelector('dialog[open]') ||
+  focused.isContentEditable || ['SELECT','INPUT','TEXTAREA'].includes(focused.tagName))return;
+ if(event.code==='Space' || event.key===' '){
+  const answerButton=focused.classList.contains('option');
+  if(focused.tagName==='A' ||
+   (focused.tagName==='BUTTON' && focused.id!=='next' && !(answerButton&&answered)))return;
+  event.preventDefault();
+  if(!event.repeat && !$('next').disabled)$('next').click();
+  return;
+ }
+ if(focused.tagName==='BUTTON')return;
+ if(/^[1-4]$/.test(event.key)&&!answered){
+  document.querySelectorAll('.option')[Number(event.key)-1]?.click();
+ }else if(event.key==='Enter'&&answered)newQuestion();
+});
+
+const collectionPreferenceKey = 'ipa-lab-collection-collapsed';
+function setCollectionCollapsed(collapsed) {
+ $('collection-content').hidden = collapsed;
+ $('collection-panel').classList.toggle('collapsed', collapsed);
+ $('collection-panel').parentElement.classList.toggle('collection-collapsed', collapsed);
+ const toggle = $('collection-toggle');
+ toggle.setAttribute('aria-expanded', String(!collapsed));
+ toggle.setAttribute('aria-label', collapsed ? 'Expand collection' : 'Collapse collection');
+ toggle.title = collapsed ? 'Expand collection' : 'Collapse collection';
+ toggle.textContent = collapsed ? '›' : '‹';
+}
+try { setCollectionCollapsed(localStorage.getItem(collectionPreferenceKey) === 'true'); } catch {}
+$('collection-toggle').onclick = () => {
+ const collapsed = $('collection-toggle').getAttribute('aria-expanded') === 'true';
+ setCollectionCollapsed(collapsed);
+ try { localStorage.setItem(collectionPreferenceKey, String(collapsed)); } catch {}
+};
+
 initAudioReports(playFile);
 try {
- const files = ['targets','examples','audio_manifest','config','symbol_audio','legacy_targets','option_notes'];
+ const files = ['targets','examples','audio_manifest','config','symbol_audio','legacy_targets','option_notes','pronunciation_guides'];
  const data = await Promise.all(files.map(async name => {
   const response = await fetch('dataset/'+name+'.json',{cache:'no-store'});
   if (!response.ok) throw Error(name);
   return response.json();
  }));
- const [targets, words, recordings, settings, previews, legacyTargets, extraNotes] = data;
+ const [targets, words, recordings, settings, previews, legacyTargets, extraNotes, guides] = data;
+ pronunciationGuides = guides.guides;
  optionNotes = extraNotes;
  sounds = targets;
  examples = words;

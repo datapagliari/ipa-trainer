@@ -1,0 +1,204 @@
+{
+  "sources": [
+    {
+      "id": "ipa-chart",
+      "url": "https://www.internationalphoneticassociation.org/IPAcharts/IPA_charts_TI/IPA_charts_TI.html"
+    },
+    {
+      "id": "english-vowels",
+      "url": "https://phonetics.ucla.edu/course/chapter4/4vowels.html"
+    },
+    {
+      "id": "english-variation",
+      "url": "https://assets.cambridge.org/97805218/62301/frontmatter/9780521862301_frontmatter.pdf"
+    },
+    {
+      "id": "french",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/E2BC8B1DD975FE4B272B088B8345B933/S0025100300004874a.pdf/french.pdf"
+    },
+    {
+      "id": "german",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/D74393072AA2D66032B8A6E58BE15082/S0025100300004084a.pdf/div-class-title-german-div.pdf"
+    }
+  ],
+  "guides": {
+    "æ": {
+      "instruction": "Lower your jaw fairly wide and keep the front of your tongue low and forward. Leave your lips unrounded.",
+      "contrast": "Compared with /ɑ/, the tongue is farther forward; compared with /a/, it is a little higher. Hold one vowel throughout.",
+      "compare": [
+        "a",
+        "ɑ",
+        "ʌ"
+      ]
+    },
+    "ʌ": {
+      "instruction": "For these English words, keep your tongue low-to-mid and near the center of your mouth. Relax your unrounded lips and give the syllable its normal stress.",
+      "contrast": "The tongue is farther back than for /æ/, and the mouth is usually less open than for /ɑ/. English /ə/ is normally unstressed. English /ʌ/ may sound more central than the isolated IPA reference recording.",
+      "compare": [
+        "æ",
+        "ɑ",
+        "ə"
+      ]
+    },
+    "a": {
+      "instruction": "Open your mouth wide, keep your tongue low and toward the front or center, and leave your lips unrounded.",
+      "contrast": "Compared with /æ/, lower your tongue a little more. Compared with /ɑ/, keep it farther forward. French speakers vary in the exact front-to-central position.",
+      "compare": [
+        "æ",
+        "ɑ"
+      ]
+    },
+    "ɑ": {
+      "instruction": "Open your jaw wide and keep your tongue low and toward the back of your mouth. Leave your lips unrounded.",
+      "contrast": "Compared with /æ/, move the tongue back. Compared with /ʌ/, the mouth is usually more open. This target uses American English examples.",
+      "compare": [
+        "æ",
+        "a",
+        "ʌ"
+      ]
+    },
+    "ɪ": {
+      "instruction": "Raise the front of your tongue, leaving a small gap below the roof of your mouth. Keep your lips unrounded and your tongue slightly lower and more central than for /i/.",
+      "contrast": "In ship versus sheep, the vowel quality changes as well as its typical duration: /ɪ/ is more open than /iː/.",
+      "compare": [
+        "iː",
+        "i"
+      ]
+    },
+    "iː": {
+      "instruction": "Raise the front of your tongue close to the roof of your mouth. Keep your lips unrounded and sustain the vowel as the word requires.",
+      "contrast": "Compared with /ɪ/, the tongue is higher and farther forward. The mark ː indicates length; duration alone does not explain the English ship–sheep contrast.",
+      "compare": [
+        "ɪ",
+        "i"
+      ]
+    },
+    "i": {
+      "instruction": "Raise the front of your tongue close to the roof of your mouth, without touching it. Leave your lips unrounded or gently spread.",
+      "contrast": "Compared with /ɪ/, the tongue is higher and farther forward. For /y/, keep a similar tongue position but round your lips.",
+      "compare": [
+        "ɪ",
+        "y"
+      ]
+    },
+    "e": {
+      "instruction": "Keep the front of your tongue at a medium-high position and your lips unrounded. Hold the vowel steady.",
+      "contrast": "Compared with /ɛ/, raise your tongue and close your jaw slightly. Compared with /i/, leave a larger opening.",
+      "compare": [
+        "ɛ",
+        "i"
+      ]
+    },
+    "ɛ": {
+      "instruction": "Lower the front of your tongue to a medium-low position and leave your lips unrounded. Keep the sound steady.",
+      "contrast": "Compared with /e/, open your jaw more. Compared with /æ/, keep the tongue a little higher.",
+      "compare": [
+        "e",
+        "æ"
+      ]
+    },
+    "ə": {
+      "instruction": "Let your tongue rest near the center of your mouth, with a moderate jaw opening and relaxed, unrounded lips.",
+      "contrast": "In English it usually occurs in a weak, unstressed syllable. /ʌ/ generally carries stress in our examples. French schwa varies in rounding and may be omitted in everyday speech.",
+      "compare": [
+        "ʌ",
+        "ɛ"
+      ]
+    },
+    "y": {
+      "instruction": "Keep the front of your tongue high, as for /i/, and round your lips without pulling the tongue back.",
+      "contrast": "Compared with /u/, keep your tongue farther forward. Compared with German /ʏ/, raise the tongue and close the jaw slightly.",
+      "compare": [
+        "i",
+        "u",
+        "ʏ"
+      ]
+    },
+    "ʏ": {
+      "instruction": "Round your lips and hold the front of your tongue high, but a little lower and more central than for /y/.",
+      "contrast": "Compared with /y/, use a more open mouth. Compared with /ɪ/, round your lips. Our German examples contain a short vowel.",
+      "compare": [
+        "y",
+        "ɪ",
+        "ʊ"
+      ]
+    },
+    "ø": {
+      "instruction": "Round your lips while keeping the front of your tongue at a medium-high position, similar to /e/.",
+      "contrast": "Compared with /œ/, raise the tongue and close the jaw slightly. Compared with /o/, keep the tongue farther forward.",
+      "compare": [
+        "e",
+        "œ",
+        "o"
+      ]
+    },
+    "œ": {
+      "instruction": "Round your lips while keeping the front of your tongue at a medium-low position, similar to /ɛ/.",
+      "contrast": "Compared with /ø/, open your mouth more. Compared with /ɔ/, keep the tongue farther forward.",
+      "compare": [
+        "ɛ",
+        "ø",
+        "ɔ"
+      ]
+    },
+    "u": {
+      "instruction": "Raise the back of your tongue close to the roof of your mouth and round your lips into a small opening.",
+      "contrast": "Compared with /y/, keep the tongue farther back. Compared with /ʊ/, raise it and close the jaw slightly. This target uses French examples.",
+      "compare": [
+        "y",
+        "ʊ"
+      ]
+    },
+    "ʊ": {
+      "instruction": "Round your lips and raise the back of your tongue, leaving a little more space than for /u/. Let the tongue sit slightly farther toward the center.",
+      "contrast": "Compared with /u/, open the mouth slightly more and use a lower tongue position. Our English examples use the vowel in book and good.",
+      "compare": [
+        "u",
+        "ɪ"
+      ]
+    },
+    "o": {
+      "instruction": "Round your lips and keep the back of your tongue at a medium-high position. Hold the vowel steady in these French words.",
+      "contrast": "Compared with /ɔ/, raise the tongue and close the jaw slightly. Compared with /u/, leave a larger opening.",
+      "compare": [
+        "ɔ",
+        "u"
+      ]
+    },
+    "ɔ": {
+      "instruction": "Round your lips and keep the back of your tongue at a medium-low position, with a fairly open jaw.",
+      "contrast": "Compared with /o/, open your mouth more. Compared with /ɑ/, keep your lips rounded and your tongue somewhat higher.",
+      "compare": [
+        "o",
+        "ɑ"
+      ]
+    },
+    "ɑ̃": {
+      "instruction": "Open your mouth, keep the tongue low and toward the back, and leave your lips unrounded. Lower the soft palate so air passes through both the mouth and nose.",
+      "contrast": "Compared with /ɑ/, add nasal resonance throughout the vowel. French /ɛ̃/ is usually farther forward and /ɔ̃/ has rounded lips; exact qualities vary by variety.",
+      "compare": [
+        "ɑ",
+        "ɛ̃",
+        "ɔ̃"
+      ]
+    },
+    "ɛ̃": {
+      "instruction": "Keep your lips unrounded and your tongue toward the front with an open jaw. Lower the soft palate so air passes through the nose during the vowel.",
+      "contrast": "Compared with /ɛ/, add nasal resonance. Compared with /ɑ̃/, keep the tongue farther forward. In these French words, the nasal vowel is a single sound; the written N does not add a separate /n/.",
+      "compare": [
+        "ɛ",
+        "ɑ̃",
+        "ɔ̃"
+      ]
+    },
+    "ɔ̃": {
+      "instruction": "Round your lips, keep your tongue toward the back, and let air pass through both the mouth and nose by lowering the soft palate.",
+      "contrast": "Compared with /ɔ/, add nasal resonance; many French speakers also use a closer vowel. /ɑ̃/ has unrounded lips, and /ɛ̃/ is farther forward.",
+      "compare": [
+        "ɔ",
+        "ɑ̃",
+        "ɛ̃"
+      ]
+    }
+  }
+}

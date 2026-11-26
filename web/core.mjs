@@ -87,3 +87,19 @@ export function classificationPool(pool, history) {
    comparisonPartners({...example, ...target}, pool, false).length > 0)
  })).filter(target => target.examples.length > 0);
 }
+
+export function intruderPairs(word, pool) {
+ return comparisonPartners(word, pool, false).flatMap(first =>
+  comparisonPartners(first, pool, true)
+   .filter(second => second.example_word !== word.example_word &&
+    second.recording_id !== word.recording_id)
+   .map(second => [first, second]));
+}
+
+export function intruderPool(pool, history) {
+ return freshTargets(pool, history).map(target => ({
+  ...target,
+  examples: target.examples.filter(example =>
+   intruderPairs({...example, ...target}, pool).length > 0)
+ })).filter(target => target.examples.length > 0);
+}

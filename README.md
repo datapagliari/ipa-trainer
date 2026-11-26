@@ -100,3 +100,41 @@ the session streak with Same or different; target learning and unlocks currently
 come from Symbol quiz. A limited language filter may exhaust eligible targets.
 
 See [the language coverage matrix](docs/LANGUAGE_COVERAGE.md) for expected usage, current examples and outstanding objectives by language.
+
+## Odd one out
+
+Choose the two-circles-and-triangle icon in the left rail or Odd one out in
+Practice. Three words appear with a highlighted segment and individual playback.
+Two highlighted sounds match; choose the different one. All three words and
+recordings are distinct and share a language. IPA labels appear after answering.
+Autoplay plays the three words in displayed order; right-click any audio control
+to report it. Keyboard choices 1–3 and Next are supported.
+
+This mode updates the session streak. Target mastery and unlocks continue to
+come from Symbol quiz. The odd target respects the ten-turn history. Contrasts
+prefer the target's existing confusers, and limited filters may exhaust trios.
+
+## Pronunciation guidance
+
+Sound notes and post-answer option tooltips use shared articulation instructions
+for every vowel. They describe tongue, jaw and lip position and contrast similar
+sounds. Sound notes also offers adjacent-symbol playback controls for comparison.
+The guidance lives in dataset/pronunciation_guides.json with reference links.
+English STRUT /ʌ/ guidance distinguishes the English central realization from
+the more back isolated IPA demonstration. The AIN in French pain represents
+one nasal vowel. New recording replacements still need listening review.
+
+## Compact desktop layout
+
+The desktop workspace uses more of the available screen width. Practice filters,
+Autoplay audio and Next share a row on wide screens. The word, its playback button below it, and the answer controls form the left
+column. Sound notes occupies the right column with readable text. Collection
+columns and spacing adapt to the desktop width and height. Long content and
+browser zoom can still require scrolling; content is never clipped to fit.
+
+Desktop practice now uses 85% of its previous column width, with proportionally
+smaller answer and playback buttons. Symbol playback controls sit below their
+symbols in both answer cards and Sound notes comparisons. The collection can
+collapse to a narrow toggle; the preference is remembered in this browser.
+Verified the reduced width, playback layout, collapse/expand and persistence
+across reload at 1366 by 768.
